@@ -6,6 +6,7 @@ import { SignUpPage } from '@/ui/pages/sign-up';
 import { LayoutNormalUsers } from '@/ui/layouts/layout-normal-users';
 import { CartPage } from '@/ui/pages/cart';
 import { PaymentPage } from '@/ui/pages/payment';
+import { MyOrdersPage } from '@/ui/pages/my-orders-page';
 
 export const publicRoutes: RouteObject[] = [
   {
@@ -18,6 +19,10 @@ export const publicRoutes: RouteObject[] = [
       },
       { path: 'carrinho', element: <CartPage /> },
       { path: 'pagamento', element: <PaymentPage /> },
+      {
+        path: 'meu-pedidos',
+        element: <MyOrdersPage />,
+      },
     ],
   },
   {
