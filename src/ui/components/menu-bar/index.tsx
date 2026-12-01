@@ -64,7 +64,7 @@ export const MenuBar = () => {
             </div>
             <CardInfoTitle text="Outros" Icon={Cuboid} />
             <CustomLinkCardWithAnimation
-              to="/"
+              to="/meu-pedidos"
               label="Meus pedidos"
               subLabel="Veja seu histórico de pedidos"
               Icon={SquareStack}
