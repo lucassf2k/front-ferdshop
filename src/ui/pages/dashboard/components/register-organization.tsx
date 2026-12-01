@@ -202,11 +202,6 @@ export const RegisterOrganizationDialog = () => {
   };
 
   const handleUpsertOrganization: SubmitHandler<FormData> = (data) => {
-    // const notNow = true;
-    // if (notNow) {
-    //   console.log(data);
-    //   return;
-    // }
     mutate(data, {
       onSuccess: () => {
         queryClient.invalidateQueries({

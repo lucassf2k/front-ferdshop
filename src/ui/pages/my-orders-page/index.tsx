@@ -6,7 +6,7 @@ import { SearchOrdersForm } from './componentes/search-orders-form';
 import { useNavigate } from 'react-router';
 import { MyOrders } from './componentes/my-orders';
 import { useSearchOrdersQuery } from '@/hooks/queries/use-search-orders-query';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { SearchOrdersInput } from '@/domain/use-case/search-orders';
 import { toast } from 'sonner';
 
@@ -29,7 +29,7 @@ const PHONE_FORM_DEFAUL_VALUES: PhoneSchema = {
 };
 
 export const MyOrdersPage = () => {
-  const { isFetching, user } = useAuth();
+  const { isFetching, user, isAuthenticated } = useAuth();
   const [searchOption, setSearchOption] = useState<SearchOrdersInput>(
     {} as SearchOrdersInput,
   );
@@ -69,13 +69,6 @@ export const MyOrdersPage = () => {
     phoneForm.reset(PHONE_FORM_DEFAUL_VALUES);
     orderIdForm.reset(ORDER_ID_FORM_DEFAULT_VALUEs);
   };
-
-  useEffect(() => {
-    console.log('SEARCH: ', searchOption);
-    console.log('PEDIDOS: ', ordersData);
-  }, [searchOption, ordersData]);
-
-  const isAuthenticated = false;
 
   if (isFetching) {
     return (

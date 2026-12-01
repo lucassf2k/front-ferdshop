@@ -1,9 +1,8 @@
 import type { OrderModelWithProducts } from '@/domain/model/order';
 import { Button } from '@/ui/components/ui/button';
 import { getFallbackImage } from '@/ui/lib/get-fallback-image';
-import { Link } from 'react-router';
 import { CardWithAnimate } from '../../dashboard/orders/components/card-with-animate';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 
 interface Props {
   onResetSearch: () => void;
@@ -43,8 +42,6 @@ export const MyOrders = ({ orders, onResetSearch }: Props) => {
       return ['PENDING', 'CONFIMED'].includes(order.status);
     });
   }, [orders]);
-
-  useEffect(() => console.log(orders), [orders]);
 
   return (
     <div className="mt-20 flex min-h-[calc(100vh-80px)] w-full flex-col items-center bg-slate-100">
